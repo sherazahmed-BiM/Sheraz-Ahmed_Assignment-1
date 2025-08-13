@@ -48,7 +48,7 @@ cp env.example .env
 Edit `.env` with your actual values:
 
 ```env
-DATABASE_URL=postgresql://username:password@localhost:5432/auth_app
+DATABASE_URL=postgresql://postgres:abc123@localhost:5432/auth-app
 AUTH_SECRET=your-super-secret-auth-key-here-make-it-long-and-random
 # Option A: SMTP
 # SMTP_HOST=smtp.yourprovider.com
@@ -60,7 +60,17 @@ AUTH_SECRET=your-super-secret-auth-key-here-make-it-long-and-random
 # APP_PASSWORD=your-google-app-password
 ```
 
-### 3. Database Setup
+### 3. Run PostgreSQL with Docker (Dev)
+
+Ensure Docker Desktop is installed and using Linux containers (default with WSL2 on Windows). From the project root:
+
+```bash
+docker-compose up -d
+```
+
+This starts a PostgreSQL 15 container listening on `localhost:5432` with a persistent named volume.
+
+### 4. Database Setup
 
 Create a PostgreSQL database and run the migrations:
 
@@ -68,13 +78,29 @@ Create a PostgreSQL database and run the migrations:
 npm run db:push
 ```
 
-### 4. Start Development Server
+You can also open Drizzle Studio if needed:
+
+```bash
+npm run db:studio
+```
+
+### 5. Start Development Server
 
 ```bash
 npm run dev
 ```
 
 The application will be available at `http://localhost:5173`
+
+### 6. Stop Docker services
+
+When you're done developing:
+
+```bash
+docker-compose down
+```
+
+This stops and removes the container but keeps the database data in the named volume.
 
 ## 📁 Project Structure
 
